@@ -17,7 +17,7 @@ body
   margin 0
 
 p
-  margin 2rem 0
+  margin 0 0 2rem
 
 header
   padding 2rem 3rem
@@ -42,7 +42,6 @@ section
   padding 0 3rem
   img
     display block
-    margin 2rem 0
     width 100%
   > *:last-child
     margin-bottom: 3rem
@@ -57,13 +56,20 @@ section
   width calc( 50% - 2rem )
 .work
   border-color #444
-  .images
-    margin-top -2rem
-    columns 2
-    column-gap 2rem
-    column-fill balance
-    > *:last-child
-      margin-bottom 0
+
+.cols
+  columns 2
+  column-gap 2rem
+  column-fill balance
+  padding-bottom 2rem
+  > *:last-child
+    margin-bottom 0
+
+section > img,
+section > .flickr,
+.cols > img,
+.cols > .flickr
+  margin 0 0 2rem
 
 h1
   margin 0
@@ -88,6 +94,9 @@ h3
   font-weight 600
   margin 2rem 0 0
 
+h4
+  margin 2rem 0 1rem
+
 @media (max-width 800px)
   .topics, .contact
     width calc( 100% - 2rem )
@@ -100,5 +109,5 @@ h3
   h1 > small
     font-size 1.5rem
     line-height 1.2
-  .work .images
+  .cols
     columns 1

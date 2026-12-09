@@ -2,6 +2,13 @@ mixin project(name, desc)
   h3= name
   div= desc
 
+mixin flickr(photo_id, photo_title, secret, user_id = "205251601@N08")
+  - let link = "https://www.flickr.com/photos/" + user_id + "/" + photo_id
+  - let src = "https://live.staticflickr.com/65535/" + photo_id + "_" + secret + "_c.jpg"
+  .flickr
+    a(data-flickr-embed="true" href=link title=title)
+      img(src=src)
+
 doctype html
 html(lang="en")
   head
@@ -36,17 +43,22 @@ html(lang="en")
         +project("portrait × place", "Who are you? Where are you?")
         +project("persona × performance", "Ritual is a motivation.")
       section.work
+        h2 New Work
+        h4 Coney Island Mermaid Parade
+        +flickr("55682870500", "Caution: Black Boy Joy", "5d33af2f02")
+        +flickr("55682578828", "Rays", "4c555231f3")
+        hr
+        h4 Ferrania Rondine
+        p Photos made with a 127-format Italian box camera.
+        .cols
+          +flickr("55682367976", "house overlooking a forest pond", "45cd244a6d")
+          +flickr("55682530969", "biomes in monochrome", "196370a491")
+      section.work
         h2 Past Work
         p Chance encounters around the world.
-        div.images
+        .cols
           img(src="images/sample-15.jpg")
           img(src="images/sample-4.jpg")
           img(src="images/sample-13.jpg")
           img(src="images/sample-19.jpg")
         img(src="images/sample-1.jpg")
-      section
-        h2 [test embed]
-        a(data-flickr-embed="true" data-header="true" data-footer="true" href="https://www.flickr.com/photos/205251601@N08/albums/72177720337134331" title="Realfine Featured")
-          img(src="https://live.staticflickr.com/65535/55682579233_7c7341dca9_h.jpg" width="100%" alt="Realfine Featured")
-        script(async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8")
-      
