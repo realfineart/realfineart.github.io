@@ -7,17 +7,15 @@ html(lang="en")
   head
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    link(rel="stylesheet" href="https://use.typekit.net/nki7nwn.css")
     link(rel="preconnect" href="https://fonts.googleapis.com")
     link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
-    link(href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet")
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap")
     link(href="style.css" rel="stylesheet")
     title Realfine Photography
   body
     header
       h1
-        //- span.title Realfine
-        img.logo(src="titles/realfine_logo2.svg")
+        img.logo(src="titles/realfine_logo2.svg" aria-label="Realfine")
         small The art photography of #[strong Jake&nbsp;Fine]
     main
       section.about
@@ -49,4 +47,9 @@ html(lang="en")
           img(src="images/sample-13.jpg")
           img(src="images/sample-19.jpg")
         img(src="images/sample-1.jpg")
-          
+      section
+        h2 [test embed]
+        a(data-flickr-embed="true" data-header="true" data-footer="true" href="https://www.flickr.com/photos/205251601@N08/albums/72177720337134331" title="Realfine Featured")
+          img(src="https://live.staticflickr.com/65535/55682579233_7c7341dca9_h.jpg" width="100%" alt="Realfine Featured")
+        script(async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8")
+      
