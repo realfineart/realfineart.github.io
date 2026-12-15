@@ -37,14 +37,7 @@ section {
   border-style: solid;
   border-width: 4rem 0.5rem 0.5rem;
   border-radius: 2rem;
-  padding: 0 3rem;
-}
-section img {
-  display: block;
-  width: 100%;
-}
-section > *:last-child {
-  margin-bottom: 3rem;
+  padding: 0 3rem 3rem;
 }
 .about {
   border-color: #922;
@@ -64,16 +57,22 @@ section > *:last-child {
   columns: 2;
   column-gap: 2rem;
   column-fill: balance;
-  padding-bottom: 2rem;
 }
+.photo_anchor {
+  display: block;
+  width: 100%;
+}
+img {
+  display: block;
+  width: 100%;
+}
+section > *,
+.cols > * {
+  margin-bottom: 2rem;
+}
+section > *:last-child,
 .cols > *:last-child {
   margin-bottom: 0;
-}
-section > img,
-section > .flickr,
-.cols > img,
-.cols > .flickr {
-  margin: 0 0 2rem;
 }
 h1 {
   margin: 0;
@@ -89,7 +88,7 @@ h1 > small {
 }
 h2 {
   font: 400 3rem/3.5rem "Blackout Midnight", sans-serif;
-  margin: -4rem 0 3rem 0;
+  margin: -4rem 0 3rem 0 !important;
   padding: 0.5rem 0 0;
   text-align: center;
   color: rgba(255,255,255,0.667);

@@ -2,12 +2,18 @@ mixin project(name, desc)
   h3= name
   div= desc
 
-mixin flickr(photo_id, photo_title, secret, user_id = "205251601@N08")
-  - let link = "https://www.flickr.com/photos/" + user_id + "/" + photo_id
+- const flickr_id = "205251601@N08"
+mixin flickr(photo_id, photo_title, secret)
+  - let link = "https://www.flickr.com/photos/" + flickr_id + "/" + photo_id
   - let src = "https://live.staticflickr.com/65535/" + photo_id + "_" + secret + "_c.jpg"
-  .flickr
-    a(data-flickr-embed="true" href=link title=title)
-      img(src=src)
+  a.photo_anchor(href=link title=title target="_blank")
+    img(src=src)
+
+- const photo_dir = "images/"
+mixin photo(photo_filename, title)
+  - let src = photo_dir + photo_filename
+  a.photo_anchor(title=title)
+    img(src=src)
 
 doctype html
 html(lang="en")
@@ -30,11 +36,14 @@ html(lang="en")
         include mission.pug
       section.contact
         h2 Make Art! Be Art!
-        p Do you want to make photos together? Let me know. 
-          a(href="https://forms.gle/7MN8PtV7F8Cfe4dL6" target="_blank") [Form]
-        p Did I photograph you? I'll share images. 
-          a(href="https://forms.gle/N1XFh2eon8sFffL7A" target="_blank") [Form]
-        p I am available to contact on Bluesky as #[a(href="https://bsky.app/profile/realfine.art") @realfine.art].
+        p Do you want to make photos together? Let me know. → 
+          a(href="https://forms.gle/7MN8PtV7F8Cfe4dL6" target="_blank") Form
+          br
+          | Did I photograph you? I'll share images. → 
+          a(href="https://forms.gle/N1XFh2eon8sFffL7A" target="_blank") Form
+        p I am active anc available on Bluesky as #[a(href="https://bsky.app/profile/realfine.art") @realfine.art].
+          br
+          | I also post albums on #[a(href="https://www.flickr.com/people/205251601@N08/") Flickr].
         p To email me directly: jake @ [this URL]
       section.topics
         h2 Topics of Interest
@@ -57,8 +66,8 @@ html(lang="en")
         h2 Past Work
         p Chance encounters around the world.
         .cols
-          img(src="images/sample-15.jpg")
-          img(src="images/sample-4.jpg")
-          img(src="images/sample-13.jpg")
-          img(src="images/sample-19.jpg")
-        img(src="images/sample-1.jpg")
+          +photo("sample-15.jpg")
+          +photo("sample-4.jpg")
+          +photo("sample-13.jpg")
+          +photo("sample-19.jpg")
+        +photo("sample-1.jpg")
