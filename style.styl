@@ -13,7 +13,7 @@ html
 
 body
   min-height 100%
-  font-size 1.7rem
+  font-size 1.6rem
   margin 0
 
 p
@@ -30,33 +30,40 @@ main
   margin 0 auto
   max-width 80rem
   display flex
-  flex-flow wrap
+  flex-wrap wrap
 
 section
   box-sizing border-box
   margin 1rem
   width calc( 100% - 2rem )
-  border-style solid
-  border-width 4rem .5rem .5rem
-  border-radius 2rem
-  padding 0 3rem 3rem
+  border 0.5px solid black
+  padding 0 3rem 1rem
+section.half-width
+  width calc( 50% - 2rem )
 
-.about
-  border-color #922
-.topics
-  border-color #365
-  width calc( 50% - 2rem )
-.contact
-  border-color #356
-  width calc( 50% - 2rem )
-.work
-  border-color #444
+// section
+//   box-sizing border-box
+//   margin 1rem 1rem 2rem
+//   width calc( 100% - 2rem )
+//   border-style solid
+//   border-width 4rem .5rem .5rem
+//   border-radius 2rem
+//   padding 0 3rem 1rem
+
+// .about
+//   border-color #922
+// .contact
+//   border-color #356
+// .topics
+//   border-color #365
+// .work
+//   border-color #444
 
 .cols
   columns 2
   column-gap 2rem
   column-fill balance
-  // padding-bottom 2rem
+  // padding-bottom 3rem
 
 .photo_anchor
   display block
@@ -65,18 +72,15 @@ section
 img
   display block
   width 100%
-  
-section, .cols
-  > *
-    margin-bottom 2rem
-  > *:last-child
-    margin-bottom 0
 
 h1
-  margin 0
+  margin 0 auto
   display flex
   align-items flex-end
   justify-content center
+  max-width 80rem
+  > .logo
+    width auto
   > small
     margin 0 0 -.3rem 3rem
     font 300 1.8rem/1.1 font-plain
@@ -84,27 +88,57 @@ h1
     text-transform uppercase
 
 h2
-  font 400 3rem/3.5rem font-block
-  margin -4rem 0 3rem 0 !important
-  padding .5rem 0 0
+  font 700 2rem/1.4 font-plain
+  margin 0 0 2rem
+  padding 1rem 0
   text-align center
-  color #fffa
+  color #000
   white-space nowrap
+  border-bottom .5px solid black
+
+// h2
+//   font 400 3rem/3.5rem font-block
+//   margin -4rem 0 3rem 0 !important
+//   padding .5rem 0 0
+//   text-align center
+//   color #fffa
+//   white-space nowrap
 
 h3
-  font-weight 600
-  margin 2rem 0 0
+  font 600 1.7rem/1.4 font-plain
+  margin 0
+h3 + p
+  margin-top -1.5rem
+h3 + h3
+  margin-top -1rem
 
-h4
-  margin 2rem 0 1rem
+.photo-anchor
+  display block
+
+section, .cols
+  > *
+    margin-bottom 2rem
+.cols > *:last-child
+  margin-bottom 0
 
 @media (max-width 800px)
-  .topics, .contact
-    width calc( 100% - 2rem )
-
-@media (max-width 600px)
   body
     font-size 1.5rem
+  section
+    margin 0 1rem 1rem
+    border-width 0 0 .5px
+    padding 0
+    //border-bottom 1px solid black
+  section.half-width
+    width calc( 100% - 2rem )
+  h2
+    border 0
+    padding 0
+    text-align left
+    margin 2rem 0
+    font 700 2rem/1.4 font-plain
+
+@media (max-width 600px)
   h1 > img.logo
     height 5rem
   h1 > small
@@ -112,3 +146,6 @@ h4
     line-height 1.2
   .cols
     columns 1
+  .photo-anchor
+    width calc(100% + 4rem)
+    margin-left -2rem

@@ -1,18 +1,19 @@
 mixin project(name, desc)
   h3= name
-  div= desc
+
+// div= desc
 
 - const flickr_id = "205251601@N08"
 mixin flickr(photo_id, photo_title, secret)
   - let link = "https://www.flickr.com/photos/" + flickr_id + "/" + photo_id
   - let src = "https://live.staticflickr.com/65535/" + photo_id + "_" + secret + "_c.jpg"
-  a.photo_anchor(href=link title=title target="_blank")
+  a.photo-anchor(href=link title=title target="_blank")
     img(src=src)
 
 - const photo_dir = "images/"
 mixin photo(photo_filename, title)
   - let src = photo_dir + photo_filename
-  a.photo_anchor(title=title)
+  a.photo-anchor(title=title)
     img(src=src)
 
 doctype html
@@ -34,18 +35,18 @@ html(lang="en")
       section.about
         h2 Mission
         include mission.pug
-      section.contact
+      section.contact.half-width
         h2 Make Art! Be Art!
-        p Do you want to make photos together? Let me know. → 
-          a(href="https://forms.gle/7MN8PtV7F8Cfe4dL6" target="_blank") Form
+        p Want to make photos together? → 
+          a(href="https://forms.gle/7MN8PtV7F8Cfe4dL6" target="_blank") Say hi!
           br
-          | Did I photograph you? I'll share images. → 
-          a(href="https://forms.gle/N1XFh2eon8sFffL7A" target="_blank") Form
+          | Did I photograph you? → 
+          a(href="https://forms.gle/N1XFh2eon8sFffL7A" target="_blank") Get images.
         p I am active and available on Bluesky as #[a(href="https://bsky.app/profile/realfine.art") @realfine.art].
           br
           | I also post albums on #[a(href="https://www.flickr.com/people/205251601@N08/") Flickr].
-        p To email me directly: jake @ [this URL]
-      section.topics
+        p To email me directly: jake at realfine dot art
+      section.topics.half-width
         h2 Topics of Interest
         +project("peace × peril", "Confrontation is a danger.")
         +project("privacy × privilege", "Solitude is a luxury.")
@@ -53,11 +54,11 @@ html(lang="en")
         +project("persona × performance", "Ritual is a motivation.")
       section.work
         h2 New Work
-        h4 Coney Island Mermaid Parade
+        h3 Coney Island Mermaid Parade
         +flickr("55682870500", "Caution: Black Boy Joy", "5d33af2f02")
         +flickr("55682578828", "Rays", "4c555231f3")
         hr
-        h4 Ferrania Rondine
+        h3 Ferrania Rondine
         p Photos made with a 127-format Italian box camera.
         .cols
           +flickr("55682367976", "house overlooking a forest pond", "45cd244a6d")
